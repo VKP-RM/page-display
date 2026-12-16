@@ -1,0 +1,37 @@
+{
+  "services": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "type": "statuspage",
+      "url": "https://www.githubstatus.com",
+      "scope": "page",
+      "components": [
+        { "label": "Git Operations", "match": "^Git Operations$" },
+        { "label": "API Requests", "match": "^API Requests$" },
+        { "label": "Webhooks", "match": "^Webhooks$" },
+        { "label": "Issues", "match": "^Issues$" },
+        { "label": "Pull Requests", "match": "^Pull Requests$" },
+        { "label": "Actions", "match": "^Actions$" },
+        { "label": "Packages", "match": "^Packages$" },
+        { "label": "Pages", "match": "^Pages$" },
+        { "label": "Codespaces", "match": "^Codespaces$" },
+        { "label": "Copilot", "match": "^Copilot$" }
+      ]
+    },
+    {
+      "id": "launchdarkly",
+      "name": "LaunchDarkly",
+      "type": "statuspage",
+      "url": "https://status.launchdarkly.com",
+      "scope": "page",
+      "components": [
+        { "label": "Flag Delivery Network", "match": "^Flag Delivery Network" },
+        { "label": "Server-side Streaming API", "match": "^Server-side streaming API$" },
+        { "label": "Client-side Streaming API", "match": "^Client-side streaming API$" },
+        { "label": "Query API", "match": "^Query API$" },
+        { "label": "Web App", "match": "^Web app" }
+      ]
+    }
+  ]
+}

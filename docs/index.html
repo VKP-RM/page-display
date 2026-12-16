@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Service Health</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>Service Health</h1>
+      <div class="meta">
+        <span id="last-checked" class="muted">Loading…</span>
+        <button id="refresh" type="button" class="btn">Refresh</button>
+      </div>
+    </header>
+
+    <section id="overall" class="overall s-unknown" role="status" aria-live="polite">
+      <span class="overall-icon" aria-hidden="true">?</span>
+      <div>
+        <div id="overall-title" class="overall-title">Checking services…</div>
+        <div id="overall-sub" class="muted"></div>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" hidden></div>
+    <section id="cards" class="cards" aria-label="Services"></section>
+
+    <footer class="muted foot">
+      Data is polled server-side every few minutes and published as a static
+      <a href="status.json">status.json</a>. This page re-reads it every minute.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

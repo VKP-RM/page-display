@@ -1,0 +1,15 @@
+{
+  "page": {"id": "ld", "name": "LaunchDarkly", "url": "https://status.launchdarkly.com", "updated_at": "2026-12-16T12:00:00.000Z"},
+  "status": {"indicator": "none", "description": "All Systems Operational"},
+  "components": [
+    {"id": "g1", "name": "Flag Delivery Network (core functionality)", "status": "operational", "group": true, "group_id": null},
+    {"id": "a1", "name": "Server-side streaming API", "status": "operational", "group": false, "group_id": "g1"},
+    {"id": "a2", "name": "Client-side streaming API", "status": "operational", "group": false, "group_id": "g1"},
+    {"id": "g2", "name": "Global (core functionality)", "status": "operational", "group": true, "group_id": null},
+    {"id": "a3", "name": "Web app (app.launchdarkly.com)", "status": "operational", "group": false, "group_id": "g2"},
+    {"id": "q1", "name": "Query API", "status": "operational", "group": false, "group_id": null},
+    {"id": "q2", "name": "Query API", "status": "major_outage", "group": false, "group_id": "g3"}
+  ],
+  "incidents": [],
+  "scheduled_maintenances": []
+}

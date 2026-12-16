@@ -1,0 +1,72 @@
+name: Update service status
+
+on:
+  schedule:
+    # Every 5 minutes (GitHub's minimum), offset from :00 to avoid peak-load delays.
+    - cron: "3-59/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "scripts/**"
+      - "config/**"
+      - "tests/**"
+      - ".github/workflows/update-status.yml"
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer queued run replaces an older queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests (on code changes only)
+        if: github.event_name == 'push'
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch and normalize status
+        run: python scripts/ingest.py
+        # Add private tokens for future sources here, e.g.
+        # env:
+        #   DD_API_KEY: ${{ secrets.DD_API_KEY }}
+        # They stay in the runner; only normalized output reaches status.json.
+
+      - name: Sanity-check status.json
+        run: |
+          python - <<'PY'
+          import json
+          d = json.load(open("docs/status.json"))
+          assert d["services"], "no services"
+          assert all(s["status"] in ("operational","degraded","outage","unknown") for s in d["services"])
+          print("ok:", [(s["id"], s["status"]) for s in d["services"]])
+          PY
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
