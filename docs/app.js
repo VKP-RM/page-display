@@ -7,7 +7,7 @@ const STATUS = {
   outage:      { label: "Outage",      icon: "✕", rank: 3 },
 };
 const POLL_MS = 60_000;
-const STALE_MIN = 20; // cron is every 5 min; beyond this the data is suspect
+const STALE_MIN = 30; // cron is every 10 min; beyond this the data is suspect
 
 let lastDoc = null;
 

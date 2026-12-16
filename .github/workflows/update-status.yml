@@ -2,8 +2,9 @@ name: Update service status
 
 on:
   schedule:
-    # Every 5 minutes (GitHub's minimum), offset from :00 to avoid peak-load delays.
-    - cron: "3-59/5 * * * *"
+    # Every 10 minutes, offset from :00 to avoid peak-load delays.
+    # (Branch-based Pages has a soft limit of 10 builds/hour, so not every 5.)
+    - cron: "3-59/10 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,19 +16,21 @@ on:
       - ".github/workflows/update-status.yml"
 
 permissions:
-  contents: read
+  contents: write   # needed to push the gh-pages branch
 
-# One deploy at a time; a newer queued run replaces an older queued one.
+# One publish at a time; a newer queued run replaces an older queued one.
 concurrency:
-  group: pages
+  group: publish-status
   cancel-in-progress: false
 
 jobs:
-  build:
+  update:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -54,19 +57,24 @@ jobs:
           print("ok:", [(s["id"], s["status"]) for s in d["services"]])
           PY
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      # Publishes docs/ as a single orphan commit on the gh-pages branch,
+      # force-pushed each time so history never grows and main stays clean.
+      - name: Publish to gh-pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/site"
+          rm -rf "$site" && mkdir -p "$site"
+          cp -R docs/. "$site/"
+          touch "$site/.nojekyll"
+          cd "$site"
+          git init -q -b gh-pages
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Status update $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -q --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            gh-pages
+          echo "Published $(git rev-parse --short HEAD) to gh-pages"

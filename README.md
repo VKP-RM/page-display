@@ -2,11 +2,11 @@
 
 Unified health page for tools you administer (GitHub and LaunchDarkly to start), hosted on GitHub Pages.
 
-- No iframes, no screenshots: a scheduled GitHub Action polls each vendor's public status API, normalizes the result into `docs/status.json`, and deploys `docs/` to Pages. The page only reads that one static file.
+- No iframes, no screenshots: a scheduled GitHub Action polls each vendor's public status API, normalizes the result into `docs/status.json`, and publishes `docs/` to the `gh-pages` branch (one force-pushed commit, so no history growth). Pages serves that branch. The page only reads that one static file.
 - No secrets in the browser: ingestion runs in the Actions runner. Any future token lives in repo secrets and never reaches `status.json`.
 
 ```
-.github/workflows/update-status.yml   cron (every 5 min) + manual + on push; ingest -> deploy
+.github/workflows/update-status.yml   cron (every 10 min) + manual + on push; ingest -> publish to gh-pages
 config/services.json                  what to monitor and which components to show
 scripts/ingest.py                     entry point; isolates failures, writes status.json atomically
 scripts/providers/                    base.py (schema helpers), statuspage.py, http.py, __init__.py (registry)
@@ -17,8 +17,10 @@ tests/                                offline unit tests + synthetic Statuspage 
 ## Set up (once)
 
 1. Push this repo to GitHub.
-2. **Settings -> Pages -> Build and deployment -> Source: GitHub Actions.**
-3. **Actions -> Update service status -> Run workflow.** The site appears at the URL shown on the deploy job.
+2. **Actions -> Update service status -> Run workflow** (this creates the `gh-pages` branch).
+3. **Settings -> Pages -> Build and deployment -> Source: Deploy from a branch -> `gh-pages` / `(root)` -> Save.**
+
+Pages on a private repo needs a paid plan; on the free plan the repo must be public.
 
 ## Run locally
 
@@ -62,6 +64,7 @@ Mapping (edit the constants in `providers/statuspage.py`): `degraded_performance
 
 ## Things to know
 
-- GitHub's `schedule` trigger is best-effort: runs can be delayed under load, only the default branch is used, and in a **public** repo scheduled workflows are disabled after 60 days without repo activity. The page shows a warning if data is more than 20 minutes old.
+- Branch-based Pages has a soft limit of 10 builds/hour, hence a 10-minute cadence. Docs state that pushes made with the built-in `GITHUB_TOKEN` may not trigger a Pages build; if the site stops updating, either use a PAT secret for the push or switch back to a deploy-pages workflow.
+- GitHub's `schedule` trigger is best-effort: runs can be delayed under load, only the default branch is used, and in a **public** repo scheduled workflows are disabled after 60 days without repo activity. The page shows a warning if data is more than 30 minutes old.
 - `status.json` is public once deployed. Don't add anything to it you wouldn't publish.
 - Test fixtures in `tests/fixtures/` are synthetic, written from the documented Statuspage schema.
