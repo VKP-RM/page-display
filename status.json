@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-16T17:51:13Z",
+  "services": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "status": "operational",
+      "summary": "All Systems Operational",
+      "components": [
+        {
+          "name": "Git Operations",
+          "status": "operational"
+        },
+        {
+          "name": "API Requests",
+          "status": "operational"
+        },
+        {
+          "name": "Webhooks",
+          "status": "operational"
+        },
+        {
+          "name": "Issues",
+          "status": "operational"
+        },
+        {
+          "name": "Pull Requests",
+          "status": "operational"
+        },
+        {
+          "name": "Actions",
+          "status": "operational"
+        },
+        {
+          "name": "Packages",
+          "status": "operational"
+        },
+        {
+          "name": "Pages",
+          "status": "operational"
+        },
+        {
+          "name": "Codespaces",
+          "status": "operational"
+        },
+        {
+          "name": "Copilot",
+          "status": "operational"
+        }
+      ],
+      "updatedAt": "2026-12-16T16:34:19.938Z",
+      "url": "https://www.githubstatus.com",
+      "incidents": []
+    },
+    {
+      "id": "launchdarkly",
+      "name": "LaunchDarkly",
+      "status": "operational",
+      "summary": "All Systems Operational",
+      "components": [
+        {
+          "name": "Flag Delivery Network",
+          "status": "operational"
+        },
+        {
+          "name": "Server-side Streaming API",
+          "status": "operational"
+        },
+        {
+          "name": "Client-side Streaming API",
+          "status": "operational"
+        },
+        {
+          "name": "Query API",
+          "status": "operational"
+        },
+        {
+          "name": "Web App",
+          "status": "operational"
+        }
+      ],
+      "updatedAt": "2026-12-16T08:34:17.001-08:00",
+      "url": "https://status.launchdarkly.com",
+      "incidents": []
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "status": "operational",
+      "summary": "All Systems Operational",
+      "components": [
+        {
+          "name": "claude.ai",
+          "status": "operational"
+        },
+        {
+          "name": "Console",
+          "status": "operational"
+        },
+        {
+          "name": "API",
+          "status": "operational"
+        },
+        {
+          "name": "Claude Code",
+          "status": "operational"
+        },
+        {
+          "name": "Cowork",
+          "status": "operational"
+        }
+      ],
+      "updatedAt": "2026-12-16T16:46:26.674Z",
+      "url": "https://status.claude.com",
+      "incidents": []
+    }
+  ]
+}
