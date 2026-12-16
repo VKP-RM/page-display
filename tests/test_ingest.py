@@ -11,6 +11,7 @@ CFG = ingest.load_config(HERE.parent / "config" / "services.json")
 FIX = {
     "github": json.loads((HERE / "fixtures/github_summary.json").read_text()),
     "launchdarkly": json.loads((HERE / "fixtures/launchdarkly_summary.json").read_text()),
+    "claude": json.loads((HERE / "fixtures/claude_summary.json").read_text()),
 }
 
 def fake_http(url):
@@ -18,6 +19,8 @@ def fake_http(url):
         return FIX["github"]
     if "launchdarkly" in url:
         return FIX["launchdarkly"]
+    if "status.claude.com" in url:
+        return FIX["claude"]
     raise AssertionError(url)
 
 def by_id(doc):
@@ -51,11 +54,18 @@ class IngestTests(unittest.TestCase):
         self.assertEqual(s["status"], "outage")
         self.assertEqual(s["summary"], "Affected: Query API")
 
+    def test_claude_patterns_match_every_tracked_component(self):
+        s = by_id(ingest.collect(CFG, fake_http))["claude"]
+        self.assertEqual(s["status"], "operational")
+        self.assertEqual([c["name"] for c in s["components"]],
+                         ["claude.ai", "Console", "API", "Claude Code", "Cowork"])
+        self.assertTrue(all(c["status"] == "operational" for c in s["components"]))
+
     def test_upstream_failure_falls_back_to_unknown(self):
         def flaky(url):
             if "launchdarkly" in url:
                 raise TimeoutError("timed out")
-            return FIX["github"]
+            return fake_http(url)
         doc = ingest.collect(CFG, flaky)
         s = by_id(doc)
         self.assertEqual(s["launchdarkly"]["status"], "unknown")

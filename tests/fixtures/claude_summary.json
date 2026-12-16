@@ -1,0 +1,86 @@
+{
+  "page": {
+    "id": "claude",
+    "name": "Claude",
+    "url": "https://status.claude.com",
+    "updated_at": "2026-12-16T15:00:00.000Z"
+  },
+  "status": {
+    "indicator": "none",
+    "description": "All Systems Operational"
+  },
+  "components": [
+    {
+      "id": "0",
+      "name": "claude.ai",
+      "status": "operational",
+      "group": false,
+      "group_id": null
+    },
+    {
+      "id": "1",
+      "name": "Claude Console (platform.claude.com)",
+      "status": "operational",
+      "group": false,
+      "group_id": null
+    },
+    {
+      "id": "2",
+      "name": "Claude API (api.anthropic.com)",
+      "status": "operational",
+      "group": false,
+      "group_id": null
+    },
+    {
+      "id": "3",
+      "name": "Claude Code",
+      "status": "operational",
+      "group": false,
+      "group_id": null
+    },
+    {
+      "id": "4",
+      "name": "Claude Cowork",
+      "status": "operational",
+      "group": false,
+      "group_id": null
+    },
+    {
+      "id": "5",
+      "name": "Claude for Government",
+      "status": "operational",
+      "group": false,
+      "group_id": null
+    },
+    {
+      "id": "6",
+      "name": "Claude on Cloud Platforms",
+      "status": "operational",
+      "group": true,
+      "group_id": null
+    },
+    {
+      "id": "7",
+      "name": "Claude Platform on AWS",
+      "status": "operational",
+      "group": false,
+      "group_id": "6"
+    },
+    {
+      "id": "8",
+      "name": "Claude in Microsoft Foundry",
+      "status": "operational",
+      "group": false,
+      "group_id": "6"
+    },
+    {
+      "id": "9",
+      "name": "Claude Models on Google Cloud (Anthropic managed)",
+      "status": "operational",
+      "group": false,
+      "group_id": "6"
+    }
+  ],
+  "incidents": [],
+  "scheduled_maintenances": []
+}
