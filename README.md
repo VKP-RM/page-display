@@ -6,7 +6,7 @@ Unified health page for tools you administer (GitHub and LaunchDarkly to start),
 - No secrets in the browser: ingestion runs in the Actions runner. Any future token lives in repo secrets and never reaches `status.json`.
 
 ```
-.github/workflows/update-status.yml   cron (every 10 min) + manual + on push; ingest -> publish to gh-pages
+.github/workflows/update-status.yml   manual only (cron commented out for the demo); ingest -> publish to gh-pages
 config/services.json                  what to monitor and which components to show
 scripts/ingest.py                     entry point; isolates failures, writes status.json atomically
 scripts/providers/                    base.py (schema helpers), statuspage.py, http.py, __init__.py (registry)

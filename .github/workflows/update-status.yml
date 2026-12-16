@@ -1,19 +1,16 @@
 name: Update service status
 
 on:
-  schedule:
-    # Every 10 minutes, offset from :00 to avoid peak-load delays.
-    # (Branch-based Pages has a soft limit of 10 builds/hour, so not every 5.)
-    - cron: "3-59/10 * * * *"
+  # DEMO MODE: automatic runs are switched off. Run manually from the Actions tab.
+  # To resume polling, uncomment the schedule (and the push trigger if wanted).
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "docs/**"
-      - "scripts/**"
-      - "config/**"
-      - "tests/**"
-      - ".github/workflows/update-status.yml"
+  # schedule:
+  #   # Every 10 minutes, offset from :00. Branch-based Pages has a soft limit
+  #   # of 10 builds/hour, so do not go below 10 minutes with this setup.
+  #   - cron: "3-59/10 * * * *"
+  # push:
+  #   branches: [main]
+  #   paths: ["docs/**", "scripts/**", "config/**", "tests/**", ".github/workflows/update-status.yml"]
 
 permissions:
   contents: write   # needed to push the gh-pages branch
@@ -37,7 +34,7 @@ jobs:
           python-version: "3.12"
 
       - name: Unit tests (on code changes only)
-        if: github.event_name == 'push'
+        if: github.event_name == 'push'  # only relevant if the push trigger is re-enabled
         run: python -m unittest discover -s tests -v
 
       - name: Fetch and normalize status
